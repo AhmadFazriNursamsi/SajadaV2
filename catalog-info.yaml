@@ -64,27 +64,14 @@ apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
   name: sajadah-api
-  description: REST API Sajadah untuk web dan mobile (ringkasan, belum semua endpoint)
+  description: REST API Sajadah untuk web dan mobile
 spec:
   type: openapi
   lifecycle: production
   owner: fazri
   system: sajadah
-  definition: |
-    openapi: 3.0.3
-    info:
-      title: Sajadah API
-      version: ringkasan
-      description: Ringkasan awal. Daftar endpoint lengkap belum dimasukkan.
-    servers:
-      - url: https://sajadah.devoutsys.com/api
-    paths:
-      /health:
-        get:
-          summary: Cek kesehatan layanan
-          responses:
-            '200':
-              description: Layanan berjalan
+  definition:
+    $text: ./docs/openapi/sajadah-api.json
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Resource

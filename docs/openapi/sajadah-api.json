@@ -1,0 +1,6376 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Sajadah API",
+  "version": "0.52.0",
+  "description": "Dokumentasi REST API Sajadah, dibuat otomatis dari kode. Isi jawaban belum didokumentasikan. Server di bawah adalah PRODUKSI: gunakan untuk membaca, bukan uji coba."
+ },
+ "servers": [
+  {
+   "url": "https://sajadah.devoutsys.com/api",
+   "description": "Produksi"
+  }
+ ],
+ "paths": {
+  "/app/info": {
+   "get": {
+    "tags": [
+     "app"
+    ],
+    "operationId": "AppDownload_info",
+    "summary": "info",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/app/sajadah.apk": {
+   "get": {
+    "tags": [
+     "app"
+    ],
+    "operationId": "AppDownload_download",
+    "summary": "download",
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/audit-log": {
+   "get": {
+    "tags": [
+     "audit-log"
+    ],
+    "operationId": "Audit_list",
+    "summary": "list",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "before",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/auth/change-password": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "operationId": "Auth_change",
+    "summary": "change",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "current": {
+          "type": "string",
+          "minLength": 1
+         },
+         "next": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 72,
+          "allOf": [
+           {
+            "pattern": "[A-Za-z]"
+           },
+           {
+            "pattern": "\\d"
+           }
+          ]
+         }
+        },
+        "required": [
+         "current",
+         "next"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Semua pengguna yang sudah login.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/auth/forgot": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "operationId": "Auth_forgot",
+    "summary": "forgot",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+         }
+        },
+        "required": [
+         "username"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/auth/login": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "operationId": "Auth_login",
+    "summary": "login",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "tenant": {
+          "type": "string",
+          "minLength": 1
+         },
+         "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+         },
+         "password": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "required": [
+         "username",
+         "password"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/auth/logout": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "operationId": "Auth_logout",
+    "summary": "logout",
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/auth/me": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "operationId": "Auth_me",
+    "summary": "me",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Semua pengguna yang sudah login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/products": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_createProduct",
+    "summary": "create product",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "sku": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]{1,19}$"
+         },
+         "buyPrice": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000,
+          "default": 0
+         },
+         "sellPrice": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+         },
+         "safety": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+         },
+         "target": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+         },
+         "category": {
+          "type": "string",
+          "maxLength": 40
+         },
+         "description": {
+          "type": "string",
+          "maxLength": 2000
+         },
+         "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+         },
+         "rewardPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         }
+        },
+        "required": [
+         "name",
+         "sellPrice",
+         "safety",
+         "target"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/products/{id}": {
+   "patch": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_updateProduct",
+    "summary": "update product",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "buyPrice": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+         },
+         "sellPrice": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+         },
+         "safety": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+         },
+         "target": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+         },
+         "category": {
+          "type": "string",
+          "maxLength": 40
+         },
+         "description": {
+          "type": "string",
+          "maxLength": 2000
+         },
+         "coins": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+         },
+         "rewardPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/products/{id}/image": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "ProductMedia_upload",
+    "summary": "upload",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "image/jpeg",
+           "image/png",
+           "image/webp"
+          ]
+         },
+         "data": {
+          "type": "string",
+          "minLength": 100,
+          "maxLength": 1400000
+         }
+        },
+        "required": [
+         "contentType",
+         "data"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/products/{id}/movements": {
+   "get": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_movements",
+    "summary": "movements",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/receipts": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_receipt",
+    "summary": "receipt",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "productId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "qty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "productId",
+         "qty"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/requests": {
+   "get": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_requests",
+    "summary": "requests",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "depotId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_createRequest",
+    "summary": "create request",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 100000
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 50
+         }
+        },
+        "required": [
+         "items"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/requests/{id}/cancel": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_cancelRequest",
+    "summary": "cancel request",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/requests/{id}/fulfill": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_fulfill",
+    "summary": "fulfill",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 100000
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "items"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/requests/{id}/invoice": {
+   "get": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Invoices_invoice",
+    "summary": "invoice",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/requests/{id}/invoice-link": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Invoices_link",
+    "summary": "link",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/requests/{id}/reject": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_reject",
+    "summary": "reject",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/shipments": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_ship",
+    "summary": "ship",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 1000000
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 50
+         }
+        },
+        "required": [
+         "depotId",
+         "items"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_shipments",
+    "summary": "shipments",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "depotId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/shipments/{id}/cancel": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_cancel",
+    "summary": "cancel",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/shipments/{id}/receive": {
+   "post": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_receive",
+    "summary": "receive",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "note": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 1000000
+            },
+            "issue": {
+             "type": "string",
+             "enum": [
+              "kurang",
+              "rusak",
+              "salah_kirim",
+              "lebih",
+              "lainnya"
+             ]
+            },
+            "note": {
+             "type": "string",
+             "maxLength": 200
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "maxItems": 50
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/central/stock": {
+   "get": {
+    "tags": [
+     "central"
+    ],
+    "operationId": "Central_stock",
+    "summary": "stock",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/commission-plan": {
+   "get": {
+    "tags": [
+     "commission-plan"
+    ],
+    "operationId": "CommissionPlan_current",
+    "summary": "current",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Semua pengguna yang sudah login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "commission-plan"
+    ],
+    "operationId": "CommissionPlan_update",
+    "summary": "update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "rates": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 15
+          },
+          "minItems": 4,
+          "maxItems": 4
+         },
+         "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "rates",
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/commission-plan/history": {
+   "get": {
+    "tags": [
+     "commission-plan"
+    ],
+    "operationId": "CommissionPlan_history",
+    "summary": "history",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/company-profile": {
+   "get": {
+    "tags": [
+     "company-profile"
+    ],
+    "operationId": "Invoices_profile",
+    "summary": "profile",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "company-profile"
+    ],
+    "operationId": "Invoices_update",
+    "summary": "update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "legalName": {
+          "type": "string",
+          "maxLength": 150
+         },
+         "address": {
+          "type": "string",
+          "maxLength": 300
+         },
+         "npwp": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[0-9.\\-]*$"
+         },
+         "phone": {
+          "type": "string",
+          "maxLength": 30
+         },
+         "signatory": {
+          "type": "string",
+          "maxLength": 100
+         },
+         "signatoryTitle": {
+          "type": "string",
+          "maxLength": 60
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/depots": {
+   "get": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_create",
+    "summary": "create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "address": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "nullable": true
+         },
+         "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "nullable": true
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/depots/staff": {
+   "get": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_staffList",
+    "summary": "staff list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/depots/staff/{id}": {
+   "patch": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_staffUpdate",
+    "summary": "staff update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_staffRemove",
+    "summary": "staff remove",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/depots/staff/{id}/reset": {
+   "post": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_staffReset",
+    "summary": "staff reset",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/depots/{id}": {
+   "patch": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_update",
+    "summary": "update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "address": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "nullable": true
+         },
+         "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "nullable": true
+         },
+         "active": {
+          "type": "boolean"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/depots/{id}/staff": {
+   "post": {
+    "tags": [
+     "depots"
+    ],
+    "operationId": "Depots_staff",
+    "summary": "staff",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/finance/payables": {
+   "get": {
+    "tags": [
+     "finance"
+    ],
+    "operationId": "Finance_ap",
+    "summary": "ap",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/finance/payables/{id}/payments": {
+   "post": {
+    "tags": [
+     "finance"
+    ],
+    "operationId": "Finance_pay",
+    "summary": "pay",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "amount",
+         "ref"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/finance/purchase-orders/{id}/invoice": {
+   "post": {
+    "tags": [
+     "finance"
+    ],
+    "operationId": "Finance_invoice",
+    "summary": "invoice",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/finance/receivables": {
+   "get": {
+    "tags": [
+     "finance"
+    ],
+    "operationId": "Finance_ar",
+    "summary": "ar",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/finance/summary": {
+   "get": {
+    "tags": [
+     "finance"
+    ],
+    "operationId": "Finance_summary",
+    "summary": "summary",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/finance/unbilled-receipts": {
+   "get": {
+    "tags": [
+     "finance"
+    ],
+    "operationId": "Finance_unbilled",
+    "summary": "unbilled",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "operationId": "Health_health",
+    "summary": "health",
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/installments/summary": {
+   "get": {
+    "tags": [
+     "installments"
+    ],
+    "operationId": "Rewards_installmentsSummary",
+    "summary": "installments summary",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/investors": {
+   "post": {
+    "tags": [
+     "investors"
+    ],
+    "operationId": "Reports_createInvestor",
+    "summary": "create investor",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{2,16}$"
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+         },
+         "sharePercent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+         }
+        },
+        "required": [
+         "code",
+         "name",
+         "sharePercent"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/investors/funding": {
+   "get": {
+    "tags": [
+     "investors"
+    ],
+    "operationId": "Reports_funding",
+    "summary": "funding",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/investors/scenario": {
+   "get": {
+    "tags": [
+     "investors"
+    ],
+    "operationId": "Reports_scenario",
+    "summary": "scenario",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/investors/{id}": {
+   "delete": {
+    "tags": [
+     "investors"
+    ],
+    "operationId": "Reports_removeInvestor",
+    "summary": "remove investor",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/invoices/stock-requests/{file}": {
+   "get": {
+    "tags": [
+     "invoices"
+    ],
+    "operationId": "Invoices_byLink",
+    "summary": "by link",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/master/wilayah": {
+   "get": {
+    "tags": [
+     "master"
+    ],
+    "operationId": "Regions_master",
+    "summary": "master",
+    "parameters": [
+     {
+      "name": "parent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "level",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_profile",
+    "summary": "profile",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_updateProfile",
+    "summary": "update profile",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+         },
+         "phone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(\\+?[0-9][0-9 -]{6,18}[0-9])?$"
+         },
+         "address": {
+          "type": "string",
+          "maxLength": 200
+         },
+         "familyCode": {
+          "type": "string",
+          "enum": [
+           "A",
+           "D",
+           "B",
+           "I",
+           "L",
+           "P"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/avatar": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Avatar_upload",
+    "summary": "upload",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "image/jpeg",
+           "image/png",
+           "image/webp"
+          ]
+         },
+         "data": {
+          "type": "string",
+          "minLength": 100,
+          "maxLength": 1400000
+         }
+        },
+        "required": [
+         "contentType",
+         "data"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Semua pengguna yang sudah login.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/coins": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Coins_mine",
+    "summary": "mine",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/depots": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_depots",
+    "summary": "depots",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/depots/{id}/products": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_catalog",
+    "summary": "catalog",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/entitlements": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_ent",
+    "summary": "ent",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/installments": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Rewards_installments",
+    "summary": "installments",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/network": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_network",
+    "summary": "network",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/notifications": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Notifications_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, petugas toko, pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/notifications/read": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Notifications_read",
+    "summary": "read",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "format": "uuid"
+          },
+          "maxItems": 200
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, petugas toko, pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/orders": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_place",
+    "summary": "place",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 999
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1
+         }
+        },
+        "required": [
+         "depotId",
+         "items"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_orders",
+    "summary": "orders",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/orders/{id}/check": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_check",
+    "summary": "check",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "photo": {
+          "type": "string",
+          "pattern": "^data:image\\/jpeg;base64,[A-Za-z0-9+/=]+$",
+          "maxLength": 1800000
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 300
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 1000000
+            },
+            "issue": {
+             "type": "string",
+             "enum": [
+              "kurang",
+              "rusak",
+              "salah_kirim",
+              "lainnya"
+             ]
+            },
+            "note": {
+             "type": "string",
+             "maxLength": 200
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "maxItems": 50
+         }
+        },
+        "required": [
+         "photo"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/orders/{id}/pay": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_pay",
+    "summary": "pay",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/products": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_products",
+    "summary": "products",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/push-token": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Notifications_token",
+    "summary": "token",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "token": {
+          "type": "string",
+          "pattern": "^(Expo|Exponent)PushToken\\[[^\\]]{8,}\\]$"
+         }
+        },
+        "required": [
+         "token"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, petugas toko, pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/rewards": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Rewards_mine",
+    "summary": "mine",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/rewards/transfer": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Rewards_transfer",
+    "summary": "transfer",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+         }
+        },
+        "required": [
+         "amount"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/sales": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_sale",
+    "summary": "sale",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "customerPhone": {
+          "type": "string",
+          "maxLength": 30
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 1
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+         }
+        },
+        "required": [
+         "depotId",
+         "customerName",
+         "items"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/sales-report": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_salesReport",
+    "summary": "sales report",
+    "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/shop": {
+   "get": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Me_shop",
+    "summary": "shop",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota, pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/vouchers/{id}/redeem": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Coins_redeem",
+    "summary": "redeem",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/me/withdrawals": {
+   "post": {
+    "tags": [
+     "me"
+    ],
+    "operationId": "Rewards_request",
+    "summary": "request",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount": {
+          "type": "integer",
+          "minimum": 20000,
+          "maximum": 1000000000
+         },
+         "bank": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+         },
+         "accountNo": {
+          "type": "string",
+          "pattern": "^[0-9]{5,25}$"
+         },
+         "accountName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         }
+        },
+        "required": [
+         "amount",
+         "bank",
+         "accountNo",
+         "accountName"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: anggota.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members": {
+   "get": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_create",
+    "summary": "create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+         },
+         "villageId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "createAccount": {
+          "type": "boolean"
+         },
+         "referralCode": {
+          "type": "string",
+          "maxLength": 20
+         },
+         "familyCode": {
+          "type": "string",
+          "enum": [
+           "A",
+           "D",
+           "B",
+           "I",
+           "L",
+           "P"
+          ]
+         }
+        },
+        "required": [
+         "name",
+         "villageId",
+         "familyCode"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/avatar/{file}": {
+   "get": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Avatar_image",
+    "summary": "image",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/network": {
+   "get": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_network",
+    "summary": "network",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/next-number": {
+   "get": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_nextNumber",
+    "summary": "next number",
+    "parameters": [
+     {
+      "name": "villageId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/referral/{code}": {
+   "get": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_referral",
+    "summary": "referral",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}": {
+   "patch": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_edit",
+    "summary": "edit",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+         },
+         "familyCode": {
+          "type": "string",
+          "enum": [
+           "A",
+           "D",
+           "B",
+           "I",
+           "L",
+           "P"
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/account": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Accounts_create",
+    "summary": "create",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/account/reset": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Accounts_reset",
+    "summary": "reset",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/activation": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_activate",
+    "summary": "activate",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         }
+        },
+        "required": [
+         "ref",
+         "date"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/deactivate": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_deactivate",
+    "summary": "deactivate",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/funding": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_fund",
+    "summary": "fund",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         "allocations": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "investorId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "amount": {
+             "type": "integer",
+             "minimum": 1
+            }
+           },
+           "required": [
+            "investorId",
+            "amount"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1
+         }
+        },
+        "required": [
+         "ref",
+         "date",
+         "allocations"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/member-number": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_number",
+    "summary": "number",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/placement": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_place",
+    "summary": "place",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "villageId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "villageSourceCode": {
+          "type": "string",
+          "pattern": "^\\d{10}$"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/reactivate": {
+   "post": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_reactivate",
+    "summary": "reactivate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/members/{id}/sponsor": {
+   "patch": {
+    "tags": [
+     "members"
+    ],
+    "operationId": "Members_sponsor",
+    "summary": "sponsor",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "sponsorId": {
+          "type": "string",
+          "format": "uuid",
+          "nullable": true
+         }
+        },
+        "required": [
+         "sponsorId"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders": {
+   "get": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_checkout",
+    "summary": "checkout",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "sellerId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "buyerId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "customerPhone": {
+          "type": "string",
+          "maxLength": 30
+         },
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "productId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "qty": {
+             "type": "integer",
+             "minimum": 1
+            }
+           },
+           "required": [
+            "productId",
+            "qty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1
+         }
+        },
+        "required": [
+         "sellerId",
+         "items"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/commissions": {
+   "get": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_commissions",
+    "summary": "commissions",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/approve": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_approveOrder",
+    "summary": "approve order",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/cancel": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_cancel",
+    "summary": "cancel",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/commission/approve": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_approve",
+    "summary": "approve",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/commission/pay": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_payC",
+    "summary": "pay c",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/pay-balance": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_pay",
+    "summary": "pay",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/pay-cash": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_cash",
+    "summary": "cash",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/receipt-photo": {
+   "get": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_receiptPhoto",
+    "summary": "receipt photo",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/receive": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_receive",
+    "summary": "receive",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "proofRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "receiverName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+         }
+        },
+        "required": [
+         "proofRef",
+         "receiverName"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/receive-override": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_receiveOverride",
+    "summary": "receive override",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/reject": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_reject",
+    "summary": "reject",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/report": {
+   "get": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_reportOf",
+    "summary": "report of",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/report/resolve": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_resolveReport",
+    "summary": "resolve report",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "note": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "note"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/ship": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_ship",
+    "summary": "ship",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "deliveryRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         }
+        },
+        "required": [
+         "deliveryRef"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/orders/{id}/verify-receipt": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "operationId": "Orders_verifyReceipt",
+    "summary": "verify receipt",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "valid": {
+          "type": "boolean"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "valid"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/overview": {
+   "get": {
+    "tags": [
+     "overview"
+    ],
+    "operationId": "Overview_overview",
+    "summary": "overview",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/overview/depot-tasks": {
+   "get": {
+    "tags": [
+     "overview"
+    ],
+    "operationId": "Overview_depotTasks",
+    "summary": "depot tasks",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/products": {
+   "get": {
+    "tags": [
+     "products"
+    ],
+    "operationId": "Inventory_list",
+    "summary": "list",
+    "parameters": [
+     {
+      "name": "depotId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/products/image/{file}": {
+   "get": {
+    "tags": [
+     "products"
+    ],
+    "operationId": "ProductMedia_image",
+    "summary": "image",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/products/{id}/active": {
+   "patch": {
+    "tags": [
+     "products"
+    ],
+    "operationId": "Inventory_active",
+    "summary": "active",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/products/{id}/auto": {
+   "patch": {
+    "tags": [
+     "products"
+    ],
+    "operationId": "Inventory_auto",
+    "summary": "auto",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/products/{id}/movements": {
+   "get": {
+    "tags": [
+     "products"
+    ],
+    "operationId": "Inventory_movements",
+    "summary": "movements",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "depotId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/products/{id}/receipts": {
+   "post": {
+    "tags": [
+     "products"
+    ],
+    "operationId": "Inventory_receive",
+    "summary": "receive",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "qty": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "qty"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/profit-reports": {
+   "get": {
+    "tags": [
+     "profit-reports"
+    ],
+    "operationId": "Reports_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "profit-reports"
+    ],
+    "operationId": "Reports_create",
+    "summary": "create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "memberId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "period": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+         },
+         "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+         },
+         "revenue": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "cost": {
+          "type": "integer",
+          "minimum": 0
+         }
+        },
+        "required": [
+         "memberId",
+         "period",
+         "ref",
+         "revenue",
+         "cost"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/profit-reports/{id}/settle": {
+   "post": {
+    "tags": [
+     "profit-reports"
+    ],
+    "operationId": "Reports_settle",
+    "summary": "settle",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/purchase-orders": {
+   "get": {
+    "tags": [
+     "purchase-orders"
+    ],
+    "operationId": "Procurement_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/purchase-orders/{id}/approve": {
+   "post": {
+    "tags": [
+     "purchase-orders"
+    ],
+    "operationId": "Procurement_approve",
+    "summary": "approve",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/purchase-orders/{id}/receive": {
+   "post": {
+    "tags": [
+     "purchase-orders"
+    ],
+    "operationId": "Procurement_receive",
+    "summary": "receive",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "accepted": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "rejected": {
+          "type": "integer",
+          "minimum": 0
+         }
+        },
+        "required": [
+         "accepted",
+         "rejected"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/purchase-orders/{id}/schedule": {
+   "post": {
+    "tags": [
+     "purchase-orders"
+    ],
+    "operationId": "Procurement_schedule",
+    "summary": "schedule",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         }
+        },
+        "required": [
+         "date"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/regions": {
+   "get": {
+    "tags": [
+     "regions"
+    ],
+    "operationId": "Regions_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "regions"
+    ],
+    "operationId": "Regions_create",
+    "summary": "create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "level": {
+          "type": "string",
+          "enum": [
+           "province",
+           "regency",
+           "district",
+           "village"
+          ]
+         },
+         "parentId": {
+          "type": "string",
+          "format": "uuid",
+          "nullable": true
+         },
+         "code": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+         }
+        },
+        "required": [
+         "level",
+         "parentId",
+         "name"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/regions/from-master": {
+   "post": {
+    "tags": [
+     "regions"
+    ],
+    "operationId": "Regions_fromMaster",
+    "summary": "from master",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "level": {
+          "type": "string",
+          "enum": [
+           "province",
+           "regency",
+           "district",
+           "village"
+          ]
+         },
+         "parentId": {
+          "type": "string",
+          "format": "uuid",
+          "nullable": true
+         },
+         "sourceCode": {
+          "type": "string",
+          "pattern": "^\\d{2,10}$"
+         }
+        },
+        "required": [
+         "level",
+         "parentId",
+         "sourceCode"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/regions/{id}": {
+   "delete": {
+    "tags": [
+     "regions"
+    ],
+    "operationId": "Regions_remove",
+    "summary": "remove",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/replenishment/evaluate": {
+   "post": {
+    "tags": [
+     "replenishment"
+    ],
+    "operationId": "Procurement_evaluate",
+    "summary": "evaluate",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/rewards/summary": {
+   "get": {
+    "tags": [
+     "rewards"
+    ],
+    "operationId": "Rewards_summary",
+    "summary": "summary",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts": {
+   "get": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_list",
+    "summary": "list",
+    "parameters": [
+     {
+      "name": "depotId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_create",
+    "summary": "create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "depotId": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/policy": {
+   "get": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_policy",
+    "summary": "policy",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_setPolicy",
+    "summary": "set policy",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "tolerancePct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "toleranceValue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+         }
+        },
+        "required": [
+         "tolerancePct",
+         "toleranceValue"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/{id}": {
+   "get": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_get",
+    "summary": "get",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/{id}/approve": {
+   "post": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_approve",
+    "summary": "approve",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/{id}/cancel": {
+   "post": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_cancel",
+    "summary": "cancel",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/{id}/lines": {
+   "put": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_save",
+    "summary": "save",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "lineId": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "countedQty": {
+             "type": "integer",
+             "minimum": 0,
+             "maximum": 1000000,
+             "nullable": true
+            },
+            "reason": {
+             "type": "string",
+             "enum": [
+              "rusak",
+              "kadaluarsa",
+              "hilang",
+              "salah_catat",
+              "lainnya"
+             ],
+             "nullable": true
+            },
+            "note": {
+             "type": "string",
+             "maxLength": 200,
+             "nullable": true
+            }
+           },
+           "required": [
+            "lineId",
+            "countedQty"
+           ],
+           "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 500
+         }
+        },
+        "required": [
+         "lines"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/{id}/reject": {
+   "post": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_reject",
+    "summary": "reject",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/stock-counts/{id}/submit": {
+   "post": {
+    "tags": [
+     "stock-counts"
+    ],
+    "operationId": "StockCounts_submit",
+    "summary": "submit",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: petugas toko.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/suppliers": {
+   "get": {
+    "tags": [
+     "suppliers"
+    ],
+    "operationId": "Procurement_suppliers",
+    "summary": "suppliers",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus, petugas toko.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/voucher-redemptions": {
+   "get": {
+    "tags": [
+     "voucher-redemptions"
+    ],
+    "operationId": "Coins_redemptions",
+    "summary": "redemptions",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/voucher-redemptions/{id}/fulfill": {
+   "post": {
+    "tags": [
+     "voucher-redemptions"
+    ],
+    "operationId": "Coins_fulfill",
+    "summary": "fulfill",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "code": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/voucher-redemptions/{id}/reject": {
+   "post": {
+    "tags": [
+     "voucher-redemptions"
+    ],
+    "operationId": "Coins_reject",
+    "summary": "reject",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/vouchers": {
+   "get": {
+    "tags": [
+     "vouchers"
+    ],
+    "operationId": "Coins_vouchers",
+    "summary": "vouchers",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "vouchers"
+    ],
+    "operationId": "Coins_create",
+    "summary": "create",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "description": {
+          "type": "string",
+          "maxLength": 1000
+         },
+         "coinCost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+         },
+         "stock": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+         },
+         "active": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "name",
+         "coinCost",
+         "stock"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/vouchers/image/{file}": {
+   "get": {
+    "tags": [
+     "vouchers"
+    ],
+    "operationId": "Coins_file",
+    "summary": "file",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "description": "Terbuka tanpa login.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/vouchers/{id}": {
+   "patch": {
+    "tags": [
+     "vouchers"
+    ],
+    "operationId": "Coins_update",
+    "summary": "update",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+         },
+         "description": {
+          "type": "string",
+          "maxLength": 1000
+         },
+         "coinCost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+         },
+         "stock": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+         },
+         "active": {
+          "type": "boolean"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/vouchers/{id}/image": {
+   "post": {
+    "tags": [
+     "vouchers"
+    ],
+    "operationId": "Coins_image",
+    "summary": "image",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "image/jpeg",
+           "image/png",
+           "image/webp"
+          ]
+         },
+         "data": {
+          "type": "string",
+          "minLength": 100,
+          "maxLength": 1400000
+         }
+        },
+        "required": [
+         "contentType",
+         "data"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/withdrawals": {
+   "get": {
+    "tags": [
+     "withdrawals"
+    ],
+    "operationId": "Rewards_list",
+    "summary": "list",
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "200": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/withdrawals/{id}/pay": {
+   "post": {
+    "tags": [
+     "withdrawals"
+    ],
+    "operationId": "Rewards_pay",
+    "summary": "pay",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  },
+  "/withdrawals/{id}/reject": {
+   "post": {
+    "tags": [
+     "withdrawals"
+    ],
+    "operationId": "Rewards_reject",
+    "summary": "reject",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+         }
+        },
+        "required": [
+         "reason"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "description": "Untuk: pengurus.",
+    "responses": {
+     "201": {
+      "description": "Berhasil"
+     },
+     "default": {
+      "description": "Gagal"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}
