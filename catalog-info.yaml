@@ -4,7 +4,7 @@ metadata:
   name: sajadah
   description: Aplikasi koperasi Sajadah
 spec:
-  owner: user:default/fazri
+  owner: fazri
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component
@@ -16,7 +16,7 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: user:default/fazri
+  owner: fazri
   system: sajadah
   providesApis:
     - sajadah-api
@@ -36,7 +36,7 @@ metadata:
 spec:
   type: website
   lifecycle: production
-  owner: user:default/fazri
+  owner: fazri
   system: sajadah
   consumesApis:
     - sajadah-api
@@ -53,7 +53,7 @@ metadata:
 spec:
   type: mobile-app
   lifecycle: production
-  owner: user:default/fazri
+  owner: fazri
   system: sajadah
   consumesApis:
     - sajadah-api
@@ -68,7 +68,7 @@ metadata:
 spec:
   type: openapi
   lifecycle: production
-  owner: user:default/fazri
+  owner: fazri
   system: sajadah
   definition: |
     openapi: 3.0.3
@@ -93,5 +93,5 @@ metadata:
   description: Database PostgreSQL untuk data Sajadah
 spec:
   type: database
-  owner: user:default/fazri
+  owner: fazri
   system: sajadah
