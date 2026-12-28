@@ -1,0 +1,97 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: sajadah
+  description: Aplikasi koperasi Sajadah
+spec:
+  owner: user:default/fazri
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sajadah-backend
+  description: REST API Sajadah (NestJS)
+  annotations:
+    github.com/project-slug: AhmadFazriNursamsi/SajadaV2
+spec:
+  type: service
+  lifecycle: production
+  owner: user:default/fazri
+  system: sajadah
+  providesApis:
+    - sajadah-api
+  dependsOn:
+    - resource:default/sajadah-database
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sajadah-web
+  description: Web untuk pengurus, petugas, dan anggota (React)
+  annotations:
+    github.com/project-slug: AhmadFazriNursamsi/SajadaV2
+  links:
+    - url: https://sajadah.devoutsys.com
+      title: Buka aplikasi
+spec:
+  type: website
+  lifecycle: production
+  owner: user:default/fazri
+  system: sajadah
+  consumesApis:
+    - sajadah-api
+  dependsOn:
+    - component:default/sajadah-backend
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sajadah-mobile
+  description: Aplikasi mobile Sajadah (React Native dan Expo)
+  annotations:
+    github.com/project-slug: AhmadFazriNursamsi/SajadaV2
+spec:
+  type: mobile-app
+  lifecycle: production
+  owner: user:default/fazri
+  system: sajadah
+  consumesApis:
+    - sajadah-api
+  dependsOn:
+    - component:default/sajadah-backend
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: sajadah-api
+  description: REST API Sajadah untuk web dan mobile (ringkasan, belum semua endpoint)
+spec:
+  type: openapi
+  lifecycle: production
+  owner: user:default/fazri
+  system: sajadah
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: Sajadah API
+      version: ringkasan
+      description: Ringkasan awal. Daftar endpoint lengkap belum dimasukkan.
+    servers:
+      - url: https://sajadah.devoutsys.com/api
+    paths:
+      /health:
+        get:
+          summary: Cek kesehatan layanan
+          responses:
+            '200':
+              description: Layanan berjalan
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: sajadah-database
+  description: Database PostgreSQL untuk data Sajadah
+spec:
+  type: database
+  owner: user:default/fazri
+  system: sajadah
